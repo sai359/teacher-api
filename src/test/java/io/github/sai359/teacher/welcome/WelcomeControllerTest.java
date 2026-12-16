@@ -1,5 +1,7 @@
 package io.github.sai359.teacher.welcome;
 
+import io.github.sai359.teacher.support.IntegrationTest;
+
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -14,8 +16,6 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -26,8 +26,7 @@ import io.github.sai359.teacher.weather.Weather;
 import io.github.sai359.teacher.weather.WeatherClient;
 import io.github.sai359.teacher.weather.WeatherCondition;
 
-@SpringBootTest
-@AutoConfigureMockMvc
+@IntegrationTest
 class WelcomeControllerTest {
 
     /** 7 Dec 2026, 13:45 UTC = 13:45 in Edinburgh (GMT in winter). */

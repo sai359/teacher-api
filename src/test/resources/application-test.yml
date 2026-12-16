@@ -1,0 +1,7 @@
+teacher:
+  crypto:
+    provider: local
+    # test-only key (random bytes, not used anywhere else)
+    local-master-key: 3q2+7w0KHzZx4bS9mP1uYc8VdE6RtLgN2aJkWfQoXhI=
+  auth:
+    jwk-set-uri: http://localhost:0/not-used-in-tests

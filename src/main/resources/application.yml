@@ -1,6 +1,13 @@
 spring:
   application:
     name: teacher-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/teacher}
+    username: ${DATABASE_USER:teacher}
+    password: ${DATABASE_PASSWORD:teacher}
+  flyway:
+    schemas: teacher          # our own schema: not exposed through Supabase's public REST API
+    default-schema: teacher
   http:
     client:
       connect-timeout: 3s
@@ -26,3 +33,23 @@ teacher:
       - https://sai359.github.io
       - http://localhost:*
       - http://127.0.0.1:*
+
+  auth:
+    # Supabase Auth issues the JWTs; we only verify them.
+    issuer: ${SUPABASE_ISSUER:https://vxyaaivavhrgarqrrvxh.supabase.co/auth/v1}
+    jwk-set-uri: ${SUPABASE_JWKS_URI:https://vxyaaivavhrgarqrrvxh.supabase.co/auth/v1/.well-known/jwks.json}
+    jwt-secret: ${SUPABASE_JWT_SECRET:}   # only if the project still signs with the legacy HS256 secret
+    audience: authenticated
+  aws:
+    region: ${AWS_REGION:eu-west-2}
+  media:
+    bucket: ${MEDIA_BUCKET:teacher-media-dev}
+    upload-url-ttl: 5m
+    view-url-ttl: 15m
+    max-image-bytes: 26214400     # 25 MB
+    max-video-bytes: 209715200    # 200 MB
+  crypto:
+    provider: ${CRYPTO_PROVIDER:kms}        # kms in every real environment; local only for dev/tests
+    kms-key-id: ${KMS_KEY_ID:alias/teacher-data}
+    local-master-key: ${LOCAL_MASTER_KEY:}  # base64, 32 bytes, dev only
+    key-cache-ttl: 5m
